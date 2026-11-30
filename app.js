@@ -6,6 +6,7 @@ const routes = {
   home: { site: 9192, origin: 'Slussen', destination: 'Järla station' },
 };
 const refreshInterval = 30_000;
+const nearbyDepartureWindow = 30 * 60_000;
 const byId = id => document.getElementById(id);
 const refreshButton = byId('refresh');
 let departures = [];
@@ -78,7 +79,13 @@ function render() {
     return item;
   }));
   byId('no-following').hidden = !next || following.length > 0;
-  byId('following-title').parentElement.hidden = !next;
+  const followingTitle = byId('following-title');
+  const nextAfter = following[0];
+  const heading = nextAfter && nextAfter.time - now <= nearbyDepartureWindow
+    ? 'Stressa inte, det går fler bussar :)'
+    : 'Därefter';
+  if (followingTitle.textContent !== heading) followingTitle.textContent = heading;
+  followingTitle.parentElement.hidden = !next;
 
   const status = byId('status');
   let label = lastSuccess ? '' : 'Ansluter till SL';
