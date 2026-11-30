@@ -32,9 +32,22 @@ function detail(departure, now, showRemaining = false) {
   line.setAttribute('aria-label', 'Linje ' + departure.line);
   const time = element('time', '', stockholmClock.format(departure.time));
   time.dateTime = new Date(departure.time).toISOString();
-  row.append(line, time);
-  if (departure.delay) row.append(element('span', 'delay', '+' + departure.delay + ' min sen'));
-  if (showRemaining) row.append(element('span', 'remaining', remaining(departure.time, now) + ' min'));
+  const times = element('div', 'departure-times', '');
+  if (departure.forecastDiffers) times.append('Prognos ');
+  times.append(time);
+  if (departure.forecastDiffers) {
+    const scheduled = element('time', 'scheduled', stockholmClock.format(departure.scheduled));
+    scheduled.dateTime = new Date(departure.scheduled).toISOString();
+    const timetable = element('span', 'timetable', 'Tidtabell ');
+    timetable.append(scheduled);
+    times.append(timetable);
+  }
+  row.append(line, times);
+  if (departure.delay) row.append(element('span', 'delay', '+' + departure.delay + ' min'));
+  if (showRemaining) {
+    const suffix = departure.forecastDiffers ? ' min enligt prognos' : ' min';
+    row.append(element('span', 'remaining', remaining(departure.time, now) + suffix));
+  }
   return row;
 }
 
@@ -50,6 +63,8 @@ function render() {
     const minutes = remaining(next.time, now);
     byId('minutes').textContent = minutes <= 1 ? 'Nu' : minutes;
     byId('unit').hidden = minutes <= 1;
+    const countdownSource = byId('countdown-source');
+    if (countdownSource) countdownSource.hidden = !next.forecastDiffers;
     byId('next-detail').replaceChildren(detail(next, now));
   } else {
     byId('empty').textContent = showEmptyMessage

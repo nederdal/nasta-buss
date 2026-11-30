@@ -48,6 +48,7 @@ h2 { font-size: .94rem; font-weight: 650; }
 #minutes { font-size: clamp(4.5rem, 25vw, 8rem); font-weight: 650; letter-spacing: -.095em; line-height: .96; }
 #unit { font-size: clamp(1rem, 5vw, 1.55rem); padding-inline-start: .2em; }
 #minutes, time, .remaining { font-variant-numeric: tabular-nums; }
+#countdown-source { margin-top: -.65rem; margin-bottom: .85rem; color: var(--hero-muted); font-size: .875rem; }
 .next-detail { border-top: 1px solid var(--hero-border); padding-top: .9rem; }
 .empty { padding-block: 1.6rem; min-height: 7rem; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: .55rem; }
 .empty a { color: var(--hero-muted); font-size: .9rem; text-underline-offset: .2em; }
@@ -61,6 +62,9 @@ ol li + li { border-top: 1px solid var(--border); }
 .departure { display: flex; align-items: center; gap: .65rem; flex-wrap: wrap; }
 .line { min-width: 2.9rem; text-align: center; border-radius: .55rem; padding: .32rem .45rem; background: var(--chip); font-weight: 700; }
 .next .line { color: var(--hero-ink); background: var(--hero-border); }
+.departure-times { display: grid; gap: .12rem; }
+.timetable { color: var(--muted); font-size: .875rem; }
+.next .timetable { color: var(--hero-muted); }
 .delay { font-size: .875rem; color: var(--warning); }
 .next .delay { color: var(--hero-warning); }
 .remaining { margin-inline-start: auto; color: var(--muted); font-size: .875rem; }

@@ -70,6 +70,9 @@ export function readDepartures(payload, now = Date.now(), matchesRoute = departu
     return [{
       line: String(line.designation),
       time,
+      scheduled: Number.isFinite(scheduled) ? scheduled : null,
+      forecastDiffers: Number.isFinite(expected) && Number.isFinite(scheduled) &&
+        stockholmClock.format(expected) !== stockholmClock.format(scheduled),
       delay: Number.isFinite(scheduled) ? Math.max(0, Math.round((time - scheduled) / 60000)) : 0,
     }];
   }).sort((a, b) => a.time - b.time);
