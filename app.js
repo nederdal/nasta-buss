@@ -46,7 +46,7 @@ function detail(departure, now, showRemaining = false) {
   if (departure.delay) row.append(element('span', 'delay', departure.delay + ' min sen'));
   if (showRemaining) {
     const minutes = remaining(departure.time, now);
-    row.append(element('span', 'remaining', minutes === 0 ? 'Nu' : 'Om ' + minutes + ' min'));
+    row.append(element('span', 'remaining', minutes === 0 ? 'Avgår nu' : 'Avgår om ' + minutes + ' min'));
   }
   return row;
 }
