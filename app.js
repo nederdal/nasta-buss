@@ -43,10 +43,10 @@ function detail(departure, now, showRemaining = false) {
     times.append(timetable);
   }
   row.append(line, times);
-  if (departure.delay) row.append(element('span', 'delay', '+' + departure.delay + ' min'));
+  if (departure.delay) row.append(element('span', 'delay', departure.delay + ' min sen'));
   if (showRemaining) {
-    const suffix = departure.forecastDiffers ? ' min enligt prognos' : ' min';
-    row.append(element('span', 'remaining', remaining(departure.time, now) + suffix));
+    const minutes = remaining(departure.time, now);
+    row.append(element('span', 'remaining', minutes === 0 ? 'Nu' : 'Om ' + minutes + ' min'));
   }
   return row;
 }
