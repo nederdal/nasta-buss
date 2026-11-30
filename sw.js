@@ -1,5 +1,5 @@
 const prefix = 'nasta-buss:' + self.registration.scope + ':';
-const cacheName = prefix + 'v9';
+const cacheName = prefix + 'v10';
 const shell = [
   './', './index.html', './style.css', './app.js', './departures.js',
   './manifest.webmanifest', './icons/buss-192.png', './icons/buss-512.png',
