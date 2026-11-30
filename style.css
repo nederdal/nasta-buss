@@ -1,0 +1,79 @@
+:root {
+  color-scheme: light dark;
+  --page: #e9eee5;
+  --ink: #172f25;
+  --muted: #506356;
+  --border: #bdccbf;
+  --surface: #f5f8f2;
+  --chip: #dce8da;
+  --warning: #864318;
+  --hero: #143427;
+  --hero-ink: #eff8eb;
+  --hero-muted: #bdd9c5;
+  --hero-number: #daf6a5;
+  --hero-border: #426251;
+  --hero-warning: #ffce9d;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--page);
+  color: var(--ink);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #101f19;
+    --ink: #eef5eb;
+    --muted: #b6c8ba;
+    --border: #394e42;
+    --surface: #172a21;
+    --chip: #2a4738;
+    --warning: #ffce9d;
+    --hero: #1b3b2d;
+    --hero-border: #496958;
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-width: 240px; }
+main { width: min(100%, 34rem); margin: auto; padding: clamp(1.1rem, 5vw, 2rem); }
+h1, h2, p { margin: 0; }
+.route { display: flex; align-items: center; gap: .85rem; margin-block: .6rem 1.15rem; }
+.route img { border-radius: .85rem; }
+.route p, #no-following { color: var(--muted); font-size: .9rem; }
+h1 { font-size: clamp(1.75rem, 7vw, 2.45rem); letter-spacing: -.055em; line-height: 1.08; }
+h2 { font-size: .94rem; font-weight: 650; }
+.next { padding: clamp(1rem, 5vw, 1.65rem); background: var(--hero); color: var(--hero-ink); border: 1px solid var(--hero-border); border-radius: 1.45rem; }
+.next h2 { color: var(--hero-muted); }
+.countdown { display: flex; align-items: baseline; gap: .6rem; padding-block: .65rem 1.1rem; color: var(--hero-number); }
+#minutes { font-size: clamp(4.5rem, 25vw, 8rem); font-weight: 650; letter-spacing: -.095em; line-height: .96; }
+#unit { font-size: clamp(1rem, 5vw, 1.55rem); padding-inline-start: .2em; }
+#minutes, time, .remaining { font-variant-numeric: tabular-nums; }
+.next-detail { border-top: 1px solid var(--hero-border); padding-top: .9rem; }
+.empty { padding-block: 1.6rem; min-height: 7rem; display: flex; align-items: center; }
+.following { margin-top: 1.55rem; }
+.following h2 { margin-bottom: .65rem; }
+ol { list-style: none; padding: 0; margin: 0; }
+ol:empty { display: none; }
+ol:not(:empty) { border: 1px solid var(--border); background: var(--surface); border-radius: 1rem; }
+ol li { padding: .68rem .8rem; }
+ol li + li { border-top: 1px solid var(--border); }
+.departure { display: flex; align-items: center; gap: .65rem; flex-wrap: wrap; }
+.line { min-width: 2.9rem; text-align: center; border-radius: .55rem; padding: .32rem .45rem; background: var(--chip); font-weight: 700; }
+.next .line { color: var(--hero-ink); background: var(--hero-border); }
+.delay { font-size: .875rem; color: var(--warning); }
+.next .delay { color: var(--hero-warning); }
+.remaining { margin-inline-start: auto; color: var(--muted); font-size: .875rem; }
+footer { margin-top: 1.2rem; display: flex; gap: .75rem; align-items: center; justify-content: space-between; color: var(--muted); font-size: .875rem; }
+#updated { font-size: .8125rem; margin-top: .2rem; }
+[data-error="true"] { color: var(--warning); }
+button { min-width: 44px; min-height: 44px; flex: none; border: 1px solid var(--border); border-radius: 50%; color: var(--ink); background: var(--surface); cursor: pointer; font: inherit; }
+button span { font-size: 1.45rem; line-height: 1; }
+button:disabled { opacity: .58; cursor: progress; }
+button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+.direction { display: grid; grid-template-columns: repeat(2, 1fr); gap: .25rem; min-width: 0; margin: 0 0 .85rem; padding: .25rem; border: 1px solid var(--border); border-radius: .85rem; background: var(--surface); }
+.direction label { position: relative; min-width: 0; }
+.direction input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.direction span { display: grid; place-items: center; min-height: 44px; padding: .35rem; border-radius: .6rem; color: var(--muted); font-size: .9rem; font-weight: 650; text-align: center; cursor: pointer; }
+.direction input:checked + span { background: var(--hero); color: var(--hero-ink); }
+.direction input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }

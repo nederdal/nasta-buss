@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101f19" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#e9eee5" media="(prefers-color-scheme: light)">
+  <meta name="description" content="Nästa buss från Järla station till Slussen med avgångsdata från SL.">
+  <title>Nästa buss · Järla Sjö</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/buss-192.png">
+  <link rel="apple-touch-icon" href="./icons/buss-192.png">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main>
+    <header class="route">
+      <img src="./icons/buss-192.png" width="50" height="50" alt="">
+      <div>
+        <p id="origin">Från Järla station</p>
+        <h1 id="destination">Mot Slussen</h1>
+      </div>
+    </header>
+    <fieldset class="direction" aria-label="Färdriktning">
+      <label><input type="radio" name="route" value="city" checked><span>Till Slussen</span></label>
+      <label><input type="radio" name="route" value="home"><span>Hem till Järla</span></label>
+    </fieldset>
+    <section class="next" aria-labelledby="next-title">
+      <h2 id="next-title">Nästa buss</h2>
+      <div id="next-data" hidden>
+        <p class="countdown"><span id="minutes"></span><span id="unit">min</span></p>
+        <div class="next-detail" id="next-detail"></div>
+      </div>
+      <p class="empty" id="empty">Hämtar avgångar från SL…</p>
+    </section>
+    <section class="following" aria-labelledby="following-title">
+      <h2 id="following-title">Därefter</h2>
+      <ol id="departures"></ol>
+      <p id="no-following" hidden>Inga ytterligare avgångar i SL:s prognos.</p>
+    </section>
+    <footer>
+      <div class="status-text">
+        <p id="status" role="status">Ansluter till SL</p>
+        <p id="updated" hidden></p>
+      </div>
+      <button id="refresh" type="button" aria-label="Uppdatera avgångar" title="Uppdatera avgångar">
+        <span aria-hidden="true">↻</span>
+      </button>
+    </footer>
+    <noscript>Aktivera JavaScript för att se SL:s avgångar.</noscript>
+  </main>
+</body>
+</html>
