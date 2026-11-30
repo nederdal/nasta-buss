@@ -32,7 +32,10 @@
         <p class="countdown"><span id="minutes"></span><span id="unit">min</span></p>
         <div class="next-detail" id="next-detail"></div>
       </div>
-      <p class="empty" id="empty">Hämtar avgångar från SL…</p>
+      <div class="empty" id="empty-state">
+        <p id="empty">Hämtar avgångar från SL…</p>
+        <a id="journey-planner" href="https://sl.se/reseplanering" hidden>Se SL:s reseplanerare</a>
+      </div>
     </section>
     <section class="following" aria-labelledby="following-title">
       <h2 id="following-title">Därefter</h2>
@@ -48,6 +51,7 @@
         <span aria-hidden="true">↻</span>
       </button>
     </footer>
+    <p class="attribution">Fristående app · Avgångsdata från SL</p>
     <noscript>Aktivera JavaScript för att se SL:s avgångar.</noscript>
   </main>
 </body>

@@ -42,7 +42,9 @@ function render() {
   const now = Date.now();
   const [next, ...following] = departures.filter(departure => departure.time >= now).slice(0, 4);
   byId('next-data').hidden = !next;
-  byId('empty').hidden = Boolean(next);
+  byId('empty-state').hidden = Boolean(next);
+  const showEmptyMessage = failed || lastSuccess !== null;
+  byId('journey-planner').hidden = !showEmptyMessage;
 
   if (next) {
     const minutes = remaining(next.time, now);
@@ -50,10 +52,9 @@ function render() {
     byId('unit').hidden = minutes <= 1;
     byId('next-detail').replaceChildren(detail(next, now));
   } else {
-    let message = 'Hämtar avgångar från SL…';
-    if (failed) message = 'Inga aktuella avgångar kan visas.';
-    else if (lastSuccess) message = 'Inga bussar till ' + route.destination + ' i SL:s prognos.';
-    byId('empty').textContent = message;
+    byId('empty').textContent = showEmptyMessage
+      ? 'Inga avgångar kunde visas just nu.'
+      : 'Hämtar avgångar från SL…';
   }
 
   byId('departures').replaceChildren(...following.map(departure => {
@@ -65,7 +66,7 @@ function render() {
   byId('following-title').parentElement.hidden = !next;
 
   const status = byId('status');
-  let label = lastSuccess ? 'Avgångsdata från SL' : 'Ansluter till SL';
+  let label = lastSuccess ? 'Avgångar hämtade' : 'Ansluter till SL';
   if (failed) label = next ? 'Kontakt med SL saknas · äldre uppgifter' : 'Kontakt med SL saknas';
   if (status.textContent !== label) status.textContent = label;
   status.dataset.error = String(failed);

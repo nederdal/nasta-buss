@@ -49,7 +49,8 @@ h2 { font-size: .94rem; font-weight: 650; }
 #unit { font-size: clamp(1rem, 5vw, 1.55rem); padding-inline-start: .2em; }
 #minutes, time, .remaining { font-variant-numeric: tabular-nums; }
 .next-detail { border-top: 1px solid var(--hero-border); padding-top: .9rem; }
-.empty { padding-block: 1.6rem; min-height: 7rem; display: flex; align-items: center; }
+.empty { padding-block: 1.6rem; min-height: 7rem; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: .55rem; }
+.empty a { color: var(--hero-muted); font-size: .9rem; text-underline-offset: .2em; }
 .following { margin-top: 1.55rem; }
 .following h2 { margin-bottom: .65rem; }
 ol { list-style: none; padding: 0; margin: 0; }
@@ -77,3 +78,5 @@ button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .direction span { display: grid; place-items: center; min-height: 44px; padding: .35rem; border-radius: .6rem; color: var(--muted); font-size: .9rem; font-weight: 650; text-align: center; cursor: pointer; }
 .direction input:checked + span { background: var(--hero); color: var(--hero-ink); }
 .direction input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.attribution { margin-top: .65rem; color: var(--muted); font-size: .8125rem; }
