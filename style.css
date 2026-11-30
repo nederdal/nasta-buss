@@ -65,7 +65,8 @@ ol li + li { border-top: 1px solid var(--border); }
 .next .delay { color: var(--hero-warning); }
 .remaining { margin-inline-start: auto; color: var(--muted); font-size: .875rem; }
 footer { margin-top: 1.2rem; display: flex; gap: .75rem; align-items: center; justify-content: space-between; color: var(--muted); font-size: .875rem; }
-#updated { font-size: .8125rem; margin-top: .2rem; }
+#updated { font-size: .8125rem; }
+#status:not(:empty) + #updated { margin-top: .2rem; }
 [data-error="true"] { color: var(--warning); }
 button { min-width: 44px; min-height: 44px; flex: none; border: 1px solid var(--border); border-radius: 50%; color: var(--ink); background: var(--surface); cursor: pointer; font: inherit; }
 button span { font-size: 1.45rem; line-height: 1; }

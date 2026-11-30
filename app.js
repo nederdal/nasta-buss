@@ -66,7 +66,7 @@ function render() {
   byId('following-title').parentElement.hidden = !next;
 
   const status = byId('status');
-  let label = lastSuccess ? 'Avgångar hämtade' : 'Ansluter till SL';
+  let label = lastSuccess ? '' : 'Ansluter till SL';
   if (failed) label = next ? 'Kontakt med SL saknas · äldre uppgifter' : 'Kontakt med SL saknas';
   if (status.textContent !== label) status.textContent = label;
   status.dataset.error = String(failed);
